@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firebase Storage Emulator UI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Firebase Storage Emulator</h1>
+        <p>Upload, list, download, and delete files in the Storage emulator from the browser.</p>
+      </header>
+
+      <section class="card status-card">
+        <div>
+          <strong>Emulator status:</strong>
+          <span id="statusText">Connecting...</span>
+        </div>
+        <div class="status-note">Start the emulator with <code>npm run emulator</code> and open this page at <code>http://127.0.0.1:8080</code>.</div>
+      </section>
+
+      <section class="card upload-card">
+        <div class="upload-row">
+          <div class="upload-field">
+            <label for="fileInput">Choose a file</label>
+            <input id="fileInput" type="file" />
+          </div>
+          <button id="uploadBtn" disabled>Upload file</button>
+        </div>
+        <div class="field-row">
+          <label for="storagePath">Storage path</label>
+          <input id="storagePath" type="text" placeholder="ecom-demo/sample.jpg" value="ecom-demo/sample-file.txt" />
+        </div>
+      </section>
+
+      <section class="card file-list-card">
+        <div class="list-header">
+          <strong>Files under <code>ecom-demo/</code></strong>
+          <button id="refreshBtn">Refresh list</button>
+        </div>
+        <div id="fileList" class="file-list"></div>
+      </section>
+
+      <section class="card actions-card">
+        <div class="field-row">
+          <label for="selectedPath">Selected storage path</label>
+          <input id="selectedPath" type="text" placeholder="Select a file from the list or type a storage path" />
+        </div>
+        <div class="action-buttons">
+          <button id="downloadBtn" disabled>Download</button>
+          <button id="deleteBtn" disabled>Delete</button>
+        </div>
+      </section>
+
+      <section class="card log-card">
+        <div class="log-header"><strong>Activity log</strong></div>
+        <pre id="log"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

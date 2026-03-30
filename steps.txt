@@ -1,0 +1,40 @@
+1. First step: open a terminal in the project folder `/home/staytuned/Desktop/Storage`.
+2. Create `package.json` and project files for the Firebase Storage emulator workflow.
+   - `package.json` contains scripts for the emulator and web server.
+   - commands used: no direct command, files were created manually.
+3. Create `firebase.json` and `.firebaserc` to configure the emulator and default Firebase project.
+   - `firebase.json` sets `storage` emulator on port `9199`.
+   - `.firebaserc` sets the project alias to `demo-project`.
+4. Create `storage.rules` so emulator storage allows read and write operations.
+   - This file is required for emulator storage access.
+5. Create `README.md` documenting how to run the emulator and browser UI.
+   - This is a reference file for commands and usage.
+6. Create `src/index.js` as a Node.js demo script for upload/list/download/delete in emulator storage.
+   - The script uses `firebase-admin` and sets `FIREBASE_STORAGE_EMULATOR_HOST=localhost:9199`.
+7. Run `npm install` to install dependencies.
+   - command: `npm install`
+   - This installs `firebase-admin`, `firebase-tools`, and later `http-server`.
+8. Create browser UI files under `public/`:
+   - `public/index.html` for the UI layout
+   - `public/styles.css` for styling
+   - `public/app.js` for Firebase Storage logic in the browser
+9. Add or update `package.json` scripts:
+   - `npm run emulator` to start the Firebase Storage emulator
+   - `npm run web` to serve the browser UI on port `8080`
+10. Install `http-server` as a dev dependency to serve the static browser app.
+    - command: `npm install --save-dev http-server`
+11. Fix browser emulator connection in `public/app.js`:
+    - use `window.location.hostname` for the emulator host
+    - connect to emulator on port `9199`
+12. Improve upload handling in `public/app.js`:
+    - normalize storage paths under `ecom-demo/`
+    - fallback to `ecom-demo/<filename>` when no path is entered
+13. Improve UI layout and styling in `public/index.html` and `public/styles.css`.
+14. Add activity logging and emulator status text in `public/app.js`.
+    - This updates the UI with connection and upload/download/delete status.
+15. Run the emulator and browser server in the correct order:
+    - First: `npm run emulator`
+    - Second: `npm run web`
+    - Third: open `http://127.0.0.1:8080` in the browser
+16. Verify upload and list results in the browser app and emulator logs.
+    - If upload succeeds, the file appears under `ecom-demo/` in the emulator.
